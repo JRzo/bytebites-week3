@@ -30,9 +30,11 @@ class Menu:
         self.allItems = []  # List of FoodItem objects
 
     def filterByCategory(self, categoryName):
+        """Return items whose category matches categoryName."""
         return [item for item in self.allItems if item.category == categoryName]
 
     def getTopRated(self):
+        """Return items sorted by popularityRating, highest first."""
         return sorted(self.allItems, key=lambda item: item.popularityRating, reverse=True)
 
 
@@ -43,6 +45,7 @@ class Transaction:
         self.totalCost = 0.0
 
     def calculateTotal(self):
+        """Sum item prices and update totalCost."""
         self.totalCost = sum(item.price for item in self.selectedItems)
         return self.totalCost
 
